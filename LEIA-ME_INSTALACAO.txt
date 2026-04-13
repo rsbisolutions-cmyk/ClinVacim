@@ -1,0 +1,41 @@
+===========================================================
+🚀 CLIN VACIM - GUIA DE INSTALAÇAO MANUAL (PRODUÇAO)
+===========================================================
+
+Este pacote contém a versão de alta performance do sistema ClinVacim.
+
+ESTRUTURA:
+/frontend -> Arquivos otimizados para o servidor Nginx.
+/backend  -> Código-fonte do motor de IA para rodar via PM2.
+/nginx    -> Modelo de configuração do servidor.
+
+-----------------------------------------------------------
+PASSO A PASSO PARA O SERVIDOR (LINUX/VPS):
+-----------------------------------------------------------
+
+1. PREPARAÇAO:
+   Crie a pasta do projeto no servidor:
+   $ sudo mkdir -p /var/www/clinvacim
+   $ sudo chown -R $USER:$USER /var/www/clinvacim
+
+2. UPLOAD:
+   Envie as pastas 'frontend' e 'backend' para dentro de /var/www/clinvacim/
+
+3. BACKEND (IA CORE):
+   $ cd /var/www/clinvacim/backend
+   $ npm install
+   $ pm2 start src/index.ts --name clinvacim-api
+
+4. FRONTEND (DASHBOARD):
+   Copie o conteúdo de /nginx/clinvacim.conf para o seu Nginx:
+   $ sudo nano /etc/nginx/sites-available/default
+   (Cole as configurações do arquivo)
+   $ sudo systemctl restart nginx
+
+5. SUCESSO!
+   O sistema deverá estar acessível pelo seu IP/Domínio.
+
+DÚVIDAS:
+O backend está configurado na porta 3001 por padrão.
+O modo MOCK está ativo para segurança.
+===========================================================
